@@ -1,17 +1,19 @@
 # glow.moe translations
 
-All the text for glow.moe lives here so it can be translated without touching the
+All the text for glow.moe and the glow L!VE app lives here so it can be translated without touching the
 app code. English is the source and stays in the code. Every other language is a
 set of JSON files in this repo.
 
 ## Layout
 
-Two folders, one per part of the site:
+Three folders:
 
 - `landing/` : the public pages (home, footer, help center).
 - `dashboard/` : everything you see after logging in.
+- `live-app/` : the glow L!VE desktop app. It works a little differently, see
+  [The L!VE app](#the-lve-app).
 
-Inside each, one file per language, named by its code. We currently ship
+Inside each, one file per language, named by its code. On the site we currently ship
 `tr.json`, `es.json`, `ja.json`, `pt-BR.json`, `fr.json`, `de.json`, `it.json`, `nl.json`, `pl.json`, `he.json`, `ar.json`, `th.json`, `uk.json` and `ru.json`. `en.json` is the English
 reference, leave it alone.
 
@@ -63,6 +65,28 @@ part of the vibe. Leave them where they are.
 **Write real characters.** Use the proper accented letters for your language
 (ç ö ü ş ğ ı, ñ á é í, etc.). Don't flatten them to plain ASCII.
 
+## The L!VE app
+
+`live-app/` has no `en.json`. The key on the left is the English text itself, and
+you write your language on the right:
+
+```json
+{
+ "Update now →": "Şimdi güncelle →",
+ "What's new in {s}": "{s} ile gelen yenilikler"
+}
+```
+
+- Never change the left side, not even a typo. The app looks the text up by it.
+- `{n}` is a number, `{t}` is a time like 0:12 and `{s}` is anything else. Keep
+  them all.
+- Some sentences are split over a few keys because a link or a bold word sits in
+  the middle. Read the lines around it, so it still makes sense in one piece.
+- For a new language, copy `tr.json` and translate from the English on the left.
+
+It has a few languages the site doesn't show yet: `id.json`, `ko.json`, `vi.json`
+and `zh-TW.json`.
+
 ## Tone
 
 glow is casual and cute, made for gamers and anime fans. Keep it short, friendly
@@ -84,5 +108,6 @@ You never need to open the code.
 
 - It is still valid JSON (no trailing comma, quotes balanced). Paste it into any
   JSON checker if you are not sure.
-- Same keys as `en.json`, nothing missing or added.
+- Same keys as `en.json` (in `live-app/`, the same as `tr.json`), nothing missing
+  or added.
 - Placeholders and tags untouched.
